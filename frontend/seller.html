@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Portal — DEAL-MATE</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div id="dm-header"></div>
+
+    <main style="flex:1;padding:28px 0 70px;">
+      <div class="container">
+        <!-- Seller Portal Top Dark Banner (Reference Video 2) -->
+        <section class="ai-arena" style="padding:26px 28px;margin-bottom:22px;">
+          <div class="arena-grid-dots"></div>
+          <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+            <div style="max-width:650px;">
+              <span class="pill" style="background:rgba(56,189,248,0.18);color:#BAE6FD;border:1px solid rgba(56,189,248,0.35);margin-bottom:10px;">
+                Seller Workspace · Private Margin &amp; Negotiation Controls
+              </span>
+              <h1 style="font-size:clamp(1.6rem,2.8vw,2.2rem);color:#FFFFFF;margin:0 0 8px;">Seller's Product and Negotiation Settings</h1>
+              <p style="margin:0;color:#CBD5E1;font-size:0.92rem;">
+                List new products, configure your private minimum acceptable price, stock count, maximum discount, and alternative buyer benefits. Review and approve every negotiated buyer price before it locks.
+              </p>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <div style="background:rgba(15,23,42,0.78);border:1px solid rgba(148,163,184,0.28);border-radius:14px;padding:10px 16px;text-align:center;">
+                <div style="font-size:0.7rem;color:#94A3B8;font-weight:600;">Active SKUs</div>
+                <div id="seller-kpi-skus" class="font-mono-tabular" style="font-size:1.3rem;font-weight:800;color:#FFFFFF;">0</div>
+              </div>
+              <div style="background:rgba(15,23,42,0.78);border:1px solid rgba(251,191,36,0.38);border-radius:14px;padding:10px 16px;text-align:center;">
+                <div style="font-size:0.7rem;color:#FDE68A;font-weight:600;">Awaiting Approval</div>
+                <div id="seller-kpi-awaiting" class="font-mono-tabular" style="font-size:1.3rem;font-weight:800;color:#FBBF24;">0</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seller Navigation Tabs -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;border-bottom:1px solid #DBEAFE;padding-bottom:12px;">
+          <button type="button" class="btn btn-sm btn-primary seller-tab-btn" data-tab="add">Add Product &amp; Settings</button>
+          <button type="button" class="btn btn-sm btn-secondary seller-tab-btn" data-tab="inventory" id="tab-btn-inventory">Seller Inventory (0)</button>
+          <button type="button" class="btn btn-sm btn-secondary seller-tab-btn" data-tab="live" id="tab-btn-live">Live Negotiation (0)</button>
+          <button type="button" class="btn btn-sm btn-secondary seller-tab-btn" data-tab="pending" id="tab-btn-pending">Pending &amp; Completed (0)</button>
+        </div>
+
+        <!-- TAB 1: Add Product & Settings -->
+        <section id="seller-tab-add" class="seller-tab-panel">
+          <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start;" class="seller-add-grid">
+            <div class="dm-card" style="padding:26px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+                <h2 style="font-size:1.25rem;margin:0;">Add a product</h2>
+                <span class="pill pill-emerald">Private Floor Protected</span>
+              </div>
+
+              <form id="seller-add-form" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="dm-input-group">
+                  <label class="dm-label" for="sp-name">Product name</label>
+                  <input type="text" id="sp-name" class="dm-input" required placeholder="e.g. Studio Acoustics Over-Ear Z1" value="Studio Acoustics Over-Ear Z1" />
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="dm-input-group">
+                    <label class="dm-label" for="sp-list-price">Listed / Max Price (₹)</label>
+                    <input type="number" id="sp-list-price" class="dm-input font-mono-tabular" required min="100" step="100" value="26000" />
+                  </div>
+                  <div class="dm-input-group">
+                    <label class="dm-label" for="sp-floor-price">Minimum acceptable price (₹) · private</label>
+                    <input type="number" id="sp-floor-price" class="dm-input font-mono-tabular" required min="100" step="100" value="21000" />
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="dm-input-group">
+                    <label class="dm-label" for="sp-stock">Available stock</label>
+                    <input type="number" id="sp-stock" class="dm-input font-mono-tabular" required min="1" value="25" />
+                  </div>
+                  <div class="dm-input-group">
+                    <label class="dm-label" for="sp-category">Category</label>
+                    <select id="sp-category" class="dm-select">
+                      <option>Audio</option>
+                      <option>Laptops</option>
+                      <option>Wearables</option>
+                      <option>Monitors</option>
+                      <option>Cameras</option>
+                      <option>Gaming</option>
+                      <option>Workspace</option>
+                      <option>Smart Home</option>
+                      <option>Accessories</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="dm-input-group">
+                  <label class="dm-label" for="sp-image">Product Image URL</label>
+                  <input type="url" id="sp-image" class="dm-input" value="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80" placeholder="https://..." />
+                </div>
+
+                <div class="dm-input-group">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <label class="dm-label" for="sp-discount">Maximum discount (%)</label>
+                    <span id="sp-discount-cap" class="font-mono-tabular" style="font-size:0.78rem;color:#475569;">Discount cap floor: ₹21,320</span>
+                  </div>
+                  <input type="range" id="sp-discount" min="5" max="45" value="18" style="width:100%;accent-color:#2563EB;" />
+                  <div class="font-mono-tabular" style="font-weight:700;font-size:0.9rem;color:#1D4ED8;"><span id="sp-discount-val">18</span>%</div>
+                </div>
+
+                <div class="dm-input-group">
+                  <label class="dm-label">Alternative benefits</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <label style="display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:12px;cursor:pointer;font-size:0.86rem;">
+                      <input type="radio" name="sp-benefit" value="Free delivery" checked /> Free delivery
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:12px;cursor:pointer;font-size:0.86rem;">
+                      <input type="radio" name="sp-benefit" value="Free accessory" /> Free accessory
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:12px;cursor:pointer;font-size:0.86rem;">
+                      <input type="radio" name="sp-benefit" value="Extended warranty" /> Extended warranty
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:12px;cursor:pointer;font-size:0.86rem;">
+                      <input type="radio" name="sp-benefit" value="No additional benefit" /> No additional benefit
+                    </label>
+                  </div>
+                </div>
+
+                <div class="dm-input-group">
+                  <label class="dm-label" for="sp-desc">Product summary for buyers</label>
+                  <textarea id="sp-desc" class="dm-textarea" style="min-height:80px;">Studio-grade wireless over-ear headphones with adaptive noise cancellation and fast USB-C charging.</textarea>
+                </div>
+
+                <button type="submit" id="sp-publish-btn" class="btn btn-lg btn-primary" style="width:100%;">
+                  + Publish Product to DEAL-MATE
+                </button>
+              </form>
+            </div>
+
+            <!-- Right Preview & Margin Guide -->
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <div class="dm-card" style="padding:22px;">
+                <h3 style="font-size:1.1rem;margin:0 0 14px;">Seller settings preview</h3>
+                <img id="prev-img" src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80" alt="Preview" style="width:100%;height:190px;object-fit:cover;border-radius:16px;margin-bottom:14px;background:#F8FAFC;" />
+                <div style="display:grid;grid-template-columns:1fr auto;gap:8px;font-size:0.88rem;padding:12px;background:#F8FAFC;border-radius:14px;border:1px solid #E2E8F0;">
+                  <span style="color:#64748B;">Product</span><strong id="prev-name" style="text-align:right;">Studio Acoustics Over-Ear Z1</strong>
+                  <span style="color:#64748B;">Listed / Max price</span><strong id="prev-list" class="font-mono-tabular" style="text-align:right;">₹26,000</strong>
+                  <span style="color:#64748B;">Private minimum</span><strong id="prev-floor" class="font-mono-tabular" style="text-align:right;color:#059669;">₹21,000</strong>
+                  <span style="color:#64748B;">Stock</span><strong id="prev-stock" class="font-mono-tabular" style="text-align:right;">25</strong>
+                  <span style="color:#64748B;">Max discount</span><strong id="prev-disc" class="font-mono-tabular" style="text-align:right;">18%</strong>
+                  <span style="color:#64748B;">Alternative benefit</span><strong id="prev-benefit" style="text-align:right;color:#1D4ED8;">Free delivery</strong>
+                </div>
+                <p style="font-size:0.78rem;color:#64748B;margin:12px 0 0;">
+                  Buyers only see the listed price and alternative benefits. Your private minimum price stays hidden from the Buyer UI.
+                </p>
+              </div>
+
+              <div class="dm-card" style="padding:22px;">
+                <h3 style="font-size:1.05rem;margin:0 0 12px;">How Seller Perspective Protects Your Margin</h3>
+                <div style="display:flex;flex-direction:column;gap:10px;font-size:0.84rem;color:#475569;">
+                  <div><strong style="color:#0F172A;">1. Private Floor Guardrail:</strong> Automated counters never go below your private minimum price.</div>
+                  <div><strong style="color:#0F172A;">2. Alternative Value Lever:</strong> Instead of cutting further on price, the system offers your perk (e.g. free delivery) to close deals faster.</div>
+                  <div><strong style="color:#0F172A;">3. Instant Storefront Sync:</strong> Published products appear live in the Buyer Storefront and Explore catalog immediately.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Seller Inventory -->
+        <section id="seller-tab-inventory" class="seller-tab-panel" style="display:none;">
+          <div class="dm-card" style="padding:24px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <h2 style="font-size:1.25rem;margin:0;">Seller Inventory &amp; Private Floors</h2>
+              <span class="pill pill-emerald">Private Floor Visible Only to Seller</span>
+            </div>
+            <div id="seller-inventory-table" style="overflow-x:auto;"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Live Negotiations -->
+        <section id="seller-tab-live" class="seller-tab-panel" style="display:none;">
+          <div id="seller-live-wrap" class="dm-card" style="padding:28px;"></div>
+        </section>
+
+        <!-- TAB 4: Pending & Completed Approvals -->
+        <section id="seller-tab-pending" class="seller-tab-panel" style="display:none;">
+          <div style="display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start;" class="seller-pending-grid">
+            <div class="dm-card" style="padding:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h2 style="font-size:1.05rem;margin:0;">Pending &amp; Completed</h2>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="btn btn-sm btn-primary sp-filter-btn" data-filter="all">All</button>
+                  <button type="button" class="btn btn-sm btn-secondary sp-filter-btn" data-filter="pending">Pending</button>
+                  <button type="button" class="btn btn-sm btn-secondary sp-filter-btn" data-filter="completed">Done</button>
+                </div>
+              </div>
+              <div id="seller-deals-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+
+            <div id="seller-deal-detail" class="dm-card" style="padding:26px;"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="dm-footer"></div>
+  </div>
+
+  <style>
+    @media (max-width: 960px) {
+      .seller-add-grid, .seller-pending-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+  <script type="module" src="js/pages/seller.js"></script>
+</body>
+</html>

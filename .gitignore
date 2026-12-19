@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+backend/.venv/
+venv/
+*.egg-info/
+
+# Environment & Secrets
+.env
+backend/.env
+*.local
+
+# Local SQLite database files
+*.db
+*.db-wal
+*.db-shm
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

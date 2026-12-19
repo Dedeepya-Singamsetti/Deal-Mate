@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Deals — DEAL-MATE</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div id="dm-header"></div>
+
+    <main style="flex:1;padding:36px 0 70px;">
+      <div class="container">
+        <!-- Header -->
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+          <div>
+            <span class="pill pill-blue" style="margin-bottom:8px;">Smart Marketplace</span>
+            <h1 style="font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:800;margin:0;">Explore Negotiable Deals</h1>
+          </div>
+          <div id="explore-count" class="font-mono-tabular" style="font-size:0.88rem;font-weight:700;color:#475569;">Loading catalog...</div>
+        </div>
+
+        <!-- Filters Toolbar -->
+        <section class="dm-card" style="padding:20px;margin-bottom:28px;">
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:14px;align-items:end;" class="explore-filters-grid">
+            <div class="dm-input-group">
+              <label class="dm-label" for="filter-search">Search Products</label>
+              <div class="dm-input-wrap">
+                <span class="dm-input-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <input type="text" id="filter-search" class="dm-input has-icon" placeholder="Search laptop, headphones, watch, camera..." />
+              </div>
+            </div>
+
+            <div class="dm-input-group">
+              <label class="dm-label" for="filter-category">Category</label>
+              <select id="filter-category" class="dm-select">
+                <option value="All">All Categories</option>
+              </select>
+            </div>
+
+            <div class="dm-input-group">
+              <label class="dm-label" for="filter-price">Max Price: <span id="filter-price-val" class="font-mono-tabular">₹2,00,000</span></label>
+              <input type="range" id="filter-price" min="5000" max="200000" step="5000" value="200000" style="width:100%;accent-color:#2563EB;height:44px;" />
+            </div>
+
+            <div class="dm-input-group">
+              <label class="dm-label" for="filter-sort">Sort By</label>
+              <select id="filter-sort" class="dm-select">
+                <option value="popularity">Most Popular</option>
+                <option value="savings">Highest Savings %</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="category-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;"></div>
+        </section>
+
+        <!-- Product Grid -->
+        <div id="explore-grid" class="product-grid"></div>
+      </div>
+    </main>
+
+    <div id="dm-footer"></div>
+  </div>
+
+  <style>
+    @media (max-width: 900px) {
+      .explore-filters-grid {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+    @media (max-width: 560px) {
+      .explore-filters-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+  <script type="module" src="js/pages/explore.js"></script>
+</body>
+</html>

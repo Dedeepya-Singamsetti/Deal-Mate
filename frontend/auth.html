@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &amp; Sign Up — DEAL-MATE</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div id="dm-header"></div>
+
+    <main style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:42px 16px 64px;">
+      <!-- Centered Brand Lockup (Reference Site Inspired) -->
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="display:inline-flex;align-items:center;gap:12px;margin-bottom:6px;">
+          <div class="dm-logo-badge" style="width:44px;height:44px;">
+            <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+              <circle cx="10" cy="24" r="3" fill="#FFFFFF"/>
+              <circle cx="26" cy="24" r="3" fill="#93C5FD"/>
+              <line x1="13" y1="24" x2="23" y2="24" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9 17L15.5 11.5L20 15L27 8.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22.5 8.5H27V13" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="font-display" style="font-size:1.55rem;font-weight:800;color:#0F172A;">DEAL-MATE</span>
+        </div>
+        <div style="font-size:0.95rem;font-weight:600;color:#1E40AF;">Smart Deals. Smarter Negotiations.</div>
+      </div>
+
+      <!-- Auth Card -->
+      <section class="dm-card" style="width:100%;max-width:460px;padding:30px;">
+        <div id="auth-tabs" class="dm-segmented" role="tablist" style="margin-bottom:24px;">
+          <button type="button" class="dm-seg-btn active" id="tab-login" role="tab">Login</button>
+          <button type="button" class="dm-seg-btn" id="tab-signup" role="tab">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <h1 style="font-size:1.3rem;margin:0 0 4px;">Welcome back</h1>
+            <p style="font-size:0.86rem;color:#64748B;margin:0;">Sign in with your username or email to access your workspace.</p>
+          </div>
+
+          <div class="dm-input-group">
+            <label class="dm-label" for="login-ident">Username or Email ID</label>
+            <div class="dm-input-wrap">
+              <span class="dm-input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <input type="text" id="login-ident" class="dm-input has-icon" required placeholder="alex.chen or alex@example.com" />
+            </div>
+          </div>
+
+          <div class="dm-input-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label class="dm-label" for="login-pass">Password</label>
+              <button type="button" id="goto-reset-btn" style="background:none;border:none;color:#2563EB;font-size:0.78rem;font-weight:700;cursor:pointer;padding:0;">Forgot Password?</button>
+            </div>
+            <div class="dm-input-wrap">
+              <span class="dm-input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input type="password" id="login-pass" class="dm-input has-icon" required placeholder="Enter your password" style="padding-right:42px;" />
+              <button type="button" class="toggle-pw" data-target="login-pass" aria-label="Show password" style="position:absolute;right:12px;background:none;border:none;color:#64748B;cursor:pointer;">👁</button>
+            </div>
+          </div>
+
+          <div id="login-error" style="display:none;color:#E11D48;font-size:0.84rem;font-weight:600;"></div>
+
+          <button type="submit" class="btn btn-primary" style="height:44px;width:100%;">Login →</button>
+          <button type="button" id="demo-fill-btn" class="btn btn-sm btn-secondary" style="width:100%;">Use Demo Account (alex.chen / demo1234)</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" style="display:none;flex-direction:column;gap:14px;">
+          <div>
+            <h1 style="font-size:1.3rem;margin:0 0 4px;">Create your DealMate account</h1>
+            <p style="font-size:0.86rem;color:#64748B;margin:0;">Get started in seconds, then choose your Buyer or Seller workspace.</p>
+          </div>
+
+          <div class="dm-input-group">
+            <label class="dm-label" for="su-name">Full Name</label>
+            <input type="text" id="su-name" class="dm-input" required placeholder="Alex Chen" />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="dm-input-group">
+              <label class="dm-label" for="su-user">Username</label>
+              <input type="text" id="su-user" class="dm-input" required placeholder="alex.chen" />
+            </div>
+            <div class="dm-input-group">
+              <label class="dm-label" for="su-email">Email ID</label>
+              <input type="email" id="su-email" class="dm-input" required placeholder="alex@example.com" />
+            </div>
+          </div>
+
+          <div class="dm-input-group">
+            <label class="dm-label" for="su-role">Workspace Role</label>
+            <select id="su-role" class="dm-select">
+              <option value="buyer">Buyer Workspace (Negotiate &amp; Save)</option>
+              <option value="seller">Seller Workspace (Automated Pricing)</option>
+            </select>
+          </div>
+
+          <div class="dm-input-group">
+            <label class="dm-label" for="su-pass">Password</label>
+            <div class="dm-input-wrap">
+              <input type="password" id="su-pass" class="dm-input" required minlength="8" placeholder="Minimum 8 characters" style="padding-right:42px;" />
+              <button type="button" class="toggle-pw" data-target="su-pass" aria-label="Show password" style="position:absolute;right:12px;background:none;border:none;color:#64748B;cursor:pointer;">👁</button>
+            </div>
+          </div>
+
+          <div class="dm-input-group">
+            <label class="dm-label" for="su-confirm">Confirm Password</label>
+            <input type="password" id="su-confirm" class="dm-input" required minlength="8" placeholder="Re-enter your password" />
+          </div>
+
+          <div id="signup-error" style="display:none;color:#E11D48;font-size:0.84rem;font-weight:600;"></div>
+
+          <button type="submit" class="btn btn-primary" style="height:44px;width:100%;">Sign Up →</button>
+        </form>
+
+        <!-- Reset Password Form -->
+        <form id="reset-form" style="display:none;flex-direction:column;gap:14px;">
+          <div>
+            <h1 style="font-size:1.3rem;margin:0 0 4px;">Reset your password</h1>
+            <p style="font-size:0.86rem;color:#64748B;margin:0;">Enter your registered email ID and we'll send recovery instructions.</p>
+          </div>
+
+          <div class="dm-input-group">
+            <label class="dm-label" for="reset-email">Email ID</label>
+            <input type="email" id="reset-email" class="dm-input" required placeholder="alex@example.com" />
+          </div>
+
+          <div id="reset-msg" style="display:none;color:#059669;font-size:0.84rem;font-weight:600;"></div>
+
+          <button type="submit" class="btn btn-primary" style="height:44px;width:100%;">Send Recovery Link</button>
+          <button type="button" id="back-login-btn" class="btn btn-sm btn-ghost">← Back to Login</button>
+        </form>
+      </section>
+
+      <div style="margin-top:24px;display:inline-flex;align-items:center;gap:7px;font-size:0.78rem;color:#64748B;font-weight:600;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        Protected DealMate workspace · Role-verified access
+      </div>
+    </main>
+
+    <div id="dm-footer"></div>
+  </div>
+
+  <script type="module" src="js/pages/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — DEAL-MATE</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div id="dm-header"></div>
+
+    <main style="flex:1;padding:44px 0 76px;">
+      <div class="container">
+        <section style="max-width:780px;margin:0 auto 44px;text-align:center;">
+          <span class="pill pill-blue" style="margin-bottom:12px;">Our Mission</span>
+          <h1 style="font-size:clamp(2rem,3.6vw,2.9rem);font-weight:800;margin-bottom:14px;">
+            Bringing Transparent, AI-Powered Negotiation to Every Purchase
+          </h1>
+          <p style="font-size:1.05rem;color:#475569;margin:0;">
+            Retailers dynamically optimize prices every second—yet shoppers are stuck clicking "Buy Now" at a static sticker price. DEAL-MATE levels the playing field with smart Buyer &amp; Seller negotiation that finds fair, win-win deals in under 60 seconds.
+          </p>
+        </section>
+
+        <!-- Dual Perspective Architecture Showcase -->
+        <section class="ai-arena" style="padding:36px;margin-bottom:44px;">
+          <div class="arena-grid-dots"></div>
+          <div style="position:relative;z-index:1;">
+            <div style="text-align:center;margin-bottom:28px;">
+              <span class="pill" style="background:rgba(56,189,248,0.16);color:#BAE6FD;border:1px solid rgba(56,189,248,0.35);margin-bottom:10px;">Independent Perspectives · Opposite Priorities</span>
+              <h2 style="color:#FFFFFF;font-size:1.7rem;margin:0;">How Our Dual-Perspective System Works</h2>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+              <div class="agent-panel-buyer" style="padding:24px;">
+                <div style="font-size:0.78rem;font-weight:700;color:#93C5FD;margin-bottom:6px;">BUYER SIDE</div>
+                <h3 style="color:#FFFFFF;font-size:1.25rem;margin-bottom:8px;">Buyer Perspective</h3>
+                <p style="color:#CBD5E1;font-size:0.9rem;margin:0 0 12px;">"I represent the Buyer's interests."</p>
+                <div style="font-size:0.84rem;color:#38BDF8;font-weight:700;">Objective: Maximize savings without losing inventory.</div>
+              </div>
+
+              <div class="agent-panel-seller" style="padding:24px;">
+                <div style="font-size:0.78rem;font-weight:700;color:#FDBA74;margin-bottom:6px;">SELLER SIDE</div>
+                <h3 style="color:#FFFFFF;font-size:1.25rem;margin-bottom:8px;">Seller Perspective</h3>
+                <p style="color:#CBD5E1;font-size:0.9rem;margin:0 0 12px;">"I represent the Seller's interests."</p>
+                <div style="font-size:0.84rem;color:#FB923C;font-weight:700;">Objective: Protect seller floor margins while closing fast.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;">
+          <div class="dm-card-soft" style="padding:26px;">
+            <h3 style="font-size:1.15rem;margin-bottom:8px;">High-Speed Inference</h3>
+            <p style="font-size:0.9rem;color:#475569;margin:0;">Sub-second counter-offers with automatic multi-channel failover protection.</p>
+          </div>
+          <div class="dm-card-soft" style="padding:26px;">
+            <h3 style="font-size:1.15rem;margin-bottom:8px;">No Guesswork Pricing</h3>
+            <p style="font-size:0.9rem;color:#475569;margin:0;">Clear telemetry shows Listed Price, Proposed Offer, Seller Ask, and exact Convergence progress at every turn.</p>
+          </div>
+          <div class="dm-card-soft" style="padding:26px;">
+            <h3 style="font-size:1.15rem;margin-bottom:8px;">Instant Deal Vouchers</h3>
+            <p style="font-size:0.9rem;color:#475569;margin:0;">Every closed negotiation locks in a verified discount code directly inside your persistent shopping cart.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="dm-footer"></div>
+  </div>
+
+  <script type="module">
+    import { initShell } from './js/ui.js';
+    initShell('about');
+  </script>
+</body>
+</html>

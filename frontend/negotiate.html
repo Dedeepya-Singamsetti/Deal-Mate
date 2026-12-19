@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Negotiation Studio — DEAL-MATE</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div id="dm-header"></div>
+
+    <main style="flex:1;padding:24px 0 70px;">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <a href="buyer.html" class="btn btn-sm btn-ghost">← Back to Buyer Home</a>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div id="neg-engine-badge" class="pill pill-emerald">Engine Ready</div>
+          </div>
+        </div>
+
+        <!-- Top Dark Product & Telemetry Banner (Video 1 Style) -->
+        <section class="ai-arena" style="padding:20px 24px;margin-bottom:16px;">
+          <div class="arena-grid-dots"></div>
+          <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <img id="arena-product-img" src="" alt="" style="width:58px;height:58px;border-radius:14px;object-fit:cover;background:#0F172A;border:1px solid rgba(96,165,250,0.35);" />
+              <div>
+                <div id="arena-seller-name" style="font-size:0.76rem;color:#93C5FD;font-weight:600;">Select a product</div>
+                <h1 id="arena-product-name" style="font-size:1.35rem;color:#FFFFFF;margin:2px 0;">AI Negotiation Studio</h1>
+                <div style="font-size:0.8rem;color:#CBD5E1;">
+                  Seller Max Price: <span id="metric-original" class="font-mono-tabular" style="font-weight:700;color:#FFFFFF;">--</span>
+                  · <span id="arena-status-pill" style="color:#38BDF8;font-weight:700;">Ready</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;">
+              <div>
+                <div style="font-size:0.7rem;color:#94A3B8;">Round</div>
+                <div id="arena-round-label" class="font-mono-tabular" style="font-size:1.3rem;font-weight:800;color:#FFFFFF;">0</div>
+              </div>
+              <div>
+                <div style="font-size:0.7rem;color:#93C5FD;">Buyer Offer</div>
+                <div id="metric-proposed" class="font-mono-tabular" style="font-size:1.3rem;font-weight:800;color:#38BDF8;">--</div>
+              </div>
+              <div>
+                <div style="font-size:0.7rem;color:#FDBA74;">Seller Counter</div>
+                <div id="metric-seller" class="font-mono-tabular" style="font-size:1.3rem;font-weight:800;color:#FB923C;">--</div>
+              </div>
+              <div>
+                <div style="font-size:0.7rem;color:#A7F3D0;">Savings / Spread</div>
+                <div id="metric-savings" class="font-mono-tabular" style="font-size:1.3rem;font-weight:800;color:#34D399;">₹0</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 Status Cards -->
+        <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px;">
+          <div class="dm-card-soft" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">Buyer Side</div>
+              <div style="font-size:0.75rem;color:#64748B;">Budget Advocate<span id="buyer-key-tag" style="display:none"></span></div>
+            </div>
+            <span id="agent-status-buyer" class="pill pill-blue">Ready</span>
+          </div>
+          <div class="dm-card-soft" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">Seller Side</div>
+              <div style="font-size:0.75rem;color:#64748B;">Value &amp; Margin Guard<span id="seller-key-tag" style="display:none"></span></div>
+            </div>
+            <span id="agent-status-seller" class="pill pill-orange">Ready</span>
+          </div>
+          <div class="dm-card-soft" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">Price Bridge</div>
+              <div style="font-size:0.75rem;color:#64748B;">Gap Analysis</div>
+            </div>
+            <span id="agent-status-neg" class="pill pill-blue">Ready</span>
+          </div>
+          <div class="dm-card-soft" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">Deal Finalizer</div>
+              <div style="font-size:0.75rem;color:#64748B;">Fair Settlement</div>
+            </div>
+            <span id="agent-status-med" class="pill pill-emerald">Ready</span>
+          </div>
+        </section>
+
+        <!-- Main Studio 2-Column Workspace -->
+        <div style="display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start;" class="neg-layout-grid">
+          <!-- Left Controls Panel -->
+          <section class="dm-card" style="padding:22px;">
+            <h2 style="font-size:1.12rem;margin:0 0 4px;">Negotiation Controls</h2>
+            <p style="font-size:0.8rem;color:#64748B;margin:0 0 16px;">Set your target price and negotiation pace to reach a fair deal warmly.</p>
+
+            <form id="neg-start-form" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="dm-input-group">
+                <label class="dm-label" for="neg-catalog-select">Select Product</label>
+                <select id="neg-catalog-select" class="dm-select">
+                  <option value="">-- Or enter custom product / URL --</option>
+                </select>
+              </div>
+
+              <div class="dm-input-group">
+                <label class="dm-label" for="neg-custom-query">Or Product Name / URL</label>
+                <input type="text" id="neg-custom-query" class="dm-input" placeholder="e.g. Sony WH-1000XM5 or store URL" />
+              </div>
+
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <label class="dm-label" for="neg-budget">Your Target Offer (₹)</label>
+                  <span id="neg-target-display" class="font-mono-tabular" style="font-weight:800;color:#1D4ED8;font-size:1.05rem;">₹1,09,990</span>
+                </div>
+                <input type="range" id="neg-budget-slider" min="1000" max="200000" step="500" value="109990" style="width:100%;accent-color:#2563EB;margin-bottom:8px;" />
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div>
+                    <span style="font-size:0.7rem;color:#64748B;">Target Offer (₹)</span>
+                    <input type="number" id="neg-budget" class="dm-input font-mono-tabular" style="height:36px;" required />
+                  </div>
+                  <div>
+                    <span style="font-size:0.7rem;color:#64748B;">Seller Max (₹)</span>
+                    <input type="number" id="neg-list-price" class="dm-input font-mono-tabular" style="height:36px;" required />
+                  </div>
+                </div>
+                <input type="hidden" id="neg-max-budget" />
+              </div>
+
+              <!-- Strategy Tone Pills (Video 1) -->
+              <div class="dm-input-group">
+                <label class="dm-label">Negotiation Tone</label>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                  <button type="button" class="btn btn-sm btn-secondary tone-btn" data-tone="aggressive">Aggressive</button>
+                  <button type="button" class="btn btn-sm btn-primary tone-btn" data-tone="balanced">Balanced</button>
+                  <button type="button" class="btn btn-sm btn-secondary tone-btn" data-tone="fast_close">Fast Close</button>
+                </div>
+              </div>
+
+              <div class="dm-input-group">
+                <label class="dm-label" for="neg-buyer-email">Buyer Email for Deal Expiry Alert</label>
+                <input type="email" id="neg-buyer-email" class="dm-input" placeholder="you@example.com (for pre-expiry email alert)" />
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:#475569;margin-top:4px;cursor:pointer;">
+                  <input type="checkbox" id="neg-auto-email-chk" checked style="accent-color:#2563EB;" />
+                  <span>Automatically email me before the 48-hour deal expires</span>
+                </label>
+              </div>
+
+              <div class="dm-input-group">
+                <label class="dm-label" for="neg-buyer-note">Optional Note for Seller</label>
+                <input type="text" id="neg-buyer-note" class="dm-input" placeholder="e.g. Buying today if free delivery is included!" />
+              </div>
+
+              <button type="submit" id="neg-start-btn" class="btn btn-lg btn-primary" style="width:100%;">
+                Start Negotiation →
+              </button>
+
+              <div id="neg-run-controls" style="display:none;grid-template-columns:1fr 1fr;gap:8px;">
+                <button type="button" id="neg-toggle-auto-btn" class="btn btn-sm btn-secondary">⏸ Pause</button>
+                <button type="button" id="neg-jump-end-btn" class="btn btn-sm btn-secondary">⏭ Jump End</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right Column: Convergence Chart + Chat + Dual Approval -->
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <!-- Buyer & Seller Price Convergence Chart -->
+            <section class="dm-card" style="padding:20px 22px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+                <div>
+                  <h2 style="font-size:1.08rem;margin:0;">Buyer &amp; Seller Price Convergence Chart</h2>
+                  <p id="arena-coach-line" style="font-size:0.8rem;color:#64748B;margin:2px 0 0;">Live AI negotiation path — watch the gap close until both sides meet.</p>
+                </div>
+                <div style="display:flex;gap:14px;font-size:0.78rem;font-weight:700;">
+                  <span style="color:#2563EB;">● Buyer Offer</span>
+                  <span style="color:#6366F1;">● Seller Counter</span>
+                  <span style="color:#10B981;">● Agreed Deal</span>
+                </div>
+              </div>
+              <div id="convergence-chart-wrap"></div>
+            </section>
+
+            <!-- Live Negotiation Conversation -->
+            <section class="dm-card" style="padding:22px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <h2 style="font-size:1.08rem;margin:0;">Live Negotiation Conversation</h2>
+                  <div id="neg-model-meta" style="font-size:0.76rem;color:#64748B;">Buyer &amp; Seller ready</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <span class="pill pill-blue" id="fairness-pill">Fairness 92%</span>
+                  <span class="pill pill-emerald" id="savings-pill">Savings 0%</span>
+                </div>
+              </div>
+
+              <div id="arena-chat-stream" style="height:310px;overflow-y:auto;padding:14px;border-radius:16px;background:#F8FAFC;border:1px solid #E2E8F0;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+                <div style="margin:auto;text-align:center;color:#64748B;max-width:380px;">
+                  <p style="margin:0 0 6px;font-weight:700;color:#0F172A;">Ready to Negotiate</p>
+                  <p style="margin:0;font-size:0.84rem;">Set your target offer on the left and click "Start Negotiation" to begin.</p>
+                </div>
+              </div>
+
+              <!-- Offer Actions & 48-Hour Validity Notice -->
+              <div id="arena-offer-bar" style="display:none;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#F8FAFC;border:1px solid #E2E8F0;margin-top:4px;">
+                <div id="deal-expiry-banner" style="font-size:0.82rem;color:#334155;">
+                  Valid for <strong>48 hours</strong> before checkout once accepted by the Seller.
+                </div>
+                <button type="button" id="neg-withdraw-btn" class="btn btn-sm btn-secondary" style="display:none;color:#BE123C;border-color:#FECDD3;background:#FFF1F2;">
+                  Withdraw Offer
+                </button>
+              </div>
+            </section>
+
+            <!-- 2-Step Dual Approval Gate -->
+            <section id="arena-approval-gate" class="dm-card" style="display:none;padding:24px;border:2px solid #93C5FD;background:linear-gradient(135deg,#FFFFFF 0%,#F0F7FF 100%);">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+                <div>
+                  <span class="pill pill-emerald" style="margin-bottom:6px;">Friendly Agreement Reached</span>
+                  <h3 style="margin:0;font-size:1.45rem;">Agreed Offer: <span id="approval-price" class="font-mono-tabular" style="color:#1D4ED8;">₹0</span></h3>
+                  <div id="approval-savings-sub" style="font-size:0.86rem;color:#475569;margin-top:2px;"></div>
+                  <div id="approval-validity-line" style="font-size:0.8rem;color:#1E40AF;margin-top:6px;font-weight:600;">Each deal is valid for 48 hours after Seller acceptance.</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:0.74rem;color:#64748B;">Total Savings vs Max Price</div>
+                  <div id="approval-savings-badge" class="font-mono-tabular" style="font-size:1.25rem;font-weight:800;color:#059669;">-₹0</div>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;" class="approval-grid">
+                <!-- Step 1: Buyer Decision -->
+                <div style="background:#FFFFFF;border:1px solid #BFDBFE;border-radius:16px;padding:16px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <strong style="font-size:0.92rem;">1. Buyer Decision</strong>
+                    <span id="buyer-approval-badge" class="pill pill-orange">Awaiting Your Response</span>
+                  </div>
+                  <p style="font-size:0.8rem;color:#64748B;margin:0 0 12px;">Approve this negotiated price to forward it to the Seller Portal.</p>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" id="approve-buyer-btn" class="btn btn-sm btn-primary" style="flex:1;">✓ Approve &amp; Send to Seller</button>
+                    <button type="button" id="reject-buyer-btn" class="btn btn-sm btn-secondary" style="color:#E11D48;">Decline</button>
+                  </div>
+                </div>
+
+                <!-- Step 2: Seller Decision -->
+                <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:16px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <strong style="font-size:0.92rem;">2. Seller Decision</strong>
+                    <span id="seller-approval-badge" class="pill pill-blue">Sent After Buyer Approves</span>
+                  </div>
+                  <p style="font-size:0.8rem;color:#64748B;margin:0;">Once the Seller accepts, the 48-hour deal validity timer starts immediately.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Final Deal Summary (After BOTH Buyer & Seller approve) -->
+            <section id="arena-deal-summary" class="dm-card" style="display:none;padding:24px;border:2px solid #10B981;background:linear-gradient(135deg,#ECFDF5 0%,#FFFFFF 100%);">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                    <span class="pill pill-emerald">DEAL CONFIRMED · APPROVED BY BUYER &amp; SELLER</span>
+                    <span id="summary-status-badge"></span>
+                  </div>
+                  <h3 style="margin:0 0 4px;font-size:1.35rem;">Final Agreed Price: <span id="summary-final-price" class="font-mono-tabular" style="color:#059669;">₹0</span></h3>
+                  <p id="summary-savings-text" style="margin:0 0 6px;color:#047857;font-size:0.9rem;font-weight:600;"></p>
+                  <p id="summary-expiry-text" style="margin:0;color:#065F46;font-size:0.83rem;font-weight:600;"></p>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" id="summary-add-cart-btn" class="btn btn-emerald">Add Deal to Cart</button>
+                  <a href="cart.html" class="btn btn-secondary">Go to Cart →</a>
+                </div>
+              </div>
+
+              <!-- Pre-Expiration Buyer Email Alert (Resend) -->
+              <div id="summary-email-box" style="margin-top:16px;padding-top:14px;border-top:1px solid #A7F3D0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:220px;">
+                  <div style="font-size:0.82rem;font-weight:700;color:#065F46;">Deal Expiration Email Alert</div>
+                  <div id="summary-email-status" style="font-size:0.78rem;color:#047857;">Send a reminder email before this 48-hour deal expires.</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <input type="email" id="summary-email-input" class="dm-input" placeholder="buyer@example.com" style="height:36px;width:210px;background:#FFFFFF;" />
+                  <button type="button" id="summary-send-email-btn" class="btn btn-sm btn-primary">Send Expiry Alert Email</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Withdrawn Banner -->
+            <section id="arena-withdrawn-banner" class="dm-card" style="display:none;padding:20px;border:1px solid #CBD5E1;background:#F8FAFC;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                    <strong style="color:#334155;">Offer Withdrawn</strong>
+                    <span class="pill" style="background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;">Withdrawn</span>
+                  </div>
+                  <div style="font-size:0.86rem;color:#64748B;">You withdrew this active offer. You can start a fresh negotiation anytime.</div>
+                </div>
+                <button type="button" id="restart-after-withdraw-btn" class="btn btn-sm btn-primary">Start New Negotiation</button>
+              </div>
+            </section>
+
+            <!-- Expired / Rejected Banner -->
+            <section id="arena-rejected-banner" class="dm-card" style="display:none;padding:20px;border:1px solid #FECDD3;background:#FFF1F2;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div>
+                  <strong id="rejected-banner-title" style="color:#BE123C;">Offer Declined</strong>
+                  <div id="rejected-banner-desc" style="font-size:0.86rem;color:#881337;">Adjust your target offer and run a fresh negotiation anytime.</div>
+                </div>
+                <button type="button" id="restart-after-reject-btn" class="btn btn-sm btn-primary">Restart Negotiation</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="dm-footer"></div>
+  </div>
+
+  <style>
+    @media (max-width: 980px) {
+      .neg-layout-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    @media (max-width: 640px) {
+      .neg-reply-grid, .approval-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+  <script type="module" src="js/pages/negotiate.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart &amp; Checkout — DEAL-MATE</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div id="dm-header"></div>
+
+    <main style="flex:1;padding:36px 0 70px;">
+      <div class="container">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+          <div>
+            <span class="pill pill-blue" style="margin-bottom:8px;">Negotiated Cart</span>
+            <h1 style="font-size:clamp(1.8rem,3.2vw,2.45rem);font-weight:800;margin:0;">Your Shopping Cart</h1>
+          </div>
+          <a href="explore.html" class="btn btn-sm btn-secondary">+ Continue Shopping</a>
+        </div>
+
+        <div id="cart-root"></div>
+      </div>
+    </main>
+
+    <div id="dm-footer"></div>
+  </div>
+
+  <script type="module" src="js/pages/cart.js"></script>
+</body>
+</html>
